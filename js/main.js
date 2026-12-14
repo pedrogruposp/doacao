@@ -103,9 +103,9 @@
 
   try {
     // SUBSTITUA A URL ABAIXO PELO SEU ENDPOINT (Apps Script, Backend, etc.)
-    const response = await fetch('https://script.google.com/macros/s/AKfycbwuyO9QnKWwkPx4hq1H2kw_cRbD6NKnvNy979npQJVxHRKIyPs7aGLvhrJJRhCxvkQ/exec', {
+    const response = await fetch('https://script.google.com/macros/s/AKfycby7WGF_h-IO2t8yIZa5m1cjGot5gVK5HixCxYRq3Ol-jYkEQO0MUlPZRpMHn-iplopg/exec', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
 

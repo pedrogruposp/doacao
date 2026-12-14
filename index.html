@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doações Online - Igreja Mundial do Poder de Deus</title>
+  <meta name="description" content="Doação rápida por Pix ou cartão para a Igreja Mundial do Poder de Deus." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="min-h-screen bg-page font-sans antialiased">
+  <header class="flex w-full justify-center bg-card py-2 shadow sm:pl-4">
+    <div class="flex w-full max-w-(--breakpoint-lg) justify-center sm:justify-start">
+      <a href="https://impd.org.br/" aria-label="Site da Igreja Mundial do Poder de Deus"><img src="img/logo-impd.png" alt="Igreja Mundial do Poder de Deus" style="max-width:256px;max-height:76px" /></a>
+    </div>
+  </header>
+
+  <main class="flex w-full flex-col items-center">
+    <div class="mb-4 block w-full max-w-(--breakpoint-lg) px-4 pt-4">
+      <div class="overflow-hidden rounded-lg bg-card shadow">
+        <div class="border-b border-border px-4 py-5 sm:px-6">
+          <h1 class="text-lg font-medium leading-6 text-foreground">Doação Rápida - Pix e Cartão</h1>
+          <p class="mt-1 text-sm text-muted-foreground">2ª etapa</p>
+        </div>
+
+        <div class="px-4 py-5 sm:p-6">
+          <div class="border-b border-border pb-4">
+            <div class="text-sm font-medium text-muted-foreground">Meios de doação disponíveis</div>
+            <div class="mt-1 text-sm text-foreground">Pix ou cartão</div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center">
+            <div class="mt-4 flex w-full items-center justify-center">
+              <div class="flex w-full flex-col items-center justify-center rounded-lg border border-border p-4 pb-6 shadow-md sm:w-96">
+                <img src="img/logo-pix.png" alt="Logo Pix" class="w-52" />
+                <div class="mt-4 text-center text-sm text-foreground">Chave Pix (e-mail): <span class="font-bold">impd.ofertas.org.br@gmail.com</span></div>
+                <button type="button" id="copy-pix" data-value="impd.ofertas.org.br@gmail.com" class="mt-1 w-full rounded-md px-4 py-2 text-sm font-medium text-action-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring sm:w-auto bg-action hover:bg-action/85 active:bg-action/70">Copiar chave Pix</button>
+              </div>
+            </div>
+
+            <section aria-label="Doação com cartão" class="mt-6 w-full sm:w-96">
+              <div class="rounded-lg border border-border p-4 shadow-md sm:p-6">
+                <div>
+                  <span class="text-sm font-medium text-foreground">Tipo de cartão</span>
+                  <div role="group" aria-label="Tipo de cartão" class="mt-1 grid grid-cols-2 rounded-md bg-muted p-1">
+                    <button type="button" data-card-type="credito" aria-pressed="true" class="rounded px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-action text-action-foreground shadow-sm">Crédito</button>
+                    <button type="button" data-card-type="debito" aria-pressed="false" class="rounded px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-muted-foreground hover:text-foreground">Débito</button>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <label for="card-number" class="text-sm font-medium text-foreground">Número do cartão</label>
+                  <input id="card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" class="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-action focus:outline-none focus:ring-2 focus:ring-action/20" />
+                </div>
+                <div class="mt-4">
+                  <label for="card-name" class="text-sm font-medium text-foreground">Nome no cartão</label>
+                  <input id="card-name" name="cardName" type="text" autocomplete="cc-name" placeholder="Nome como está no cartão" class="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-action focus:outline-none focus:ring-2 focus:ring-action/20" />
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-4">
+                  <div>
+                    <label for="card-expiry" class="text-sm font-medium text-foreground">Validade</label>
+                    <input id="card-expiry" name="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" class="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-action focus:outline-none focus:ring-2 focus:ring-action/20" />
+                  </div>
+                  <div>
+                    <label for="card-cvv" class="text-sm font-medium text-foreground">CVV</label>
+                    <input id="card-cvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" class="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-action focus:outline-none focus:ring-2 focus:ring-action/20" />
+                  </div>
+                </div>
+                <button type="button" id="pay" class="mt-6 w-full rounded-md bg-action px-4 py-3 text-sm font-bold text-action-foreground transition-colors hover:bg-action/85 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring">Pagar</button>
+                <p id="pay-status" role="status" hidden class="mt-3 text-center text-sm text-foreground">Demonstração: nenhum pagamento foi realizado e nenhum dado foi enviado.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-2 flex flex-row justify-center text-sm text-muted-foreground">
+      <svg class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+      <span>Ambiente seguro</span>
+    </div>
+
+    <footer class="mb-4 mt-8 flex flex-col justify-center text-center text-xs text-muted-foreground">
+      <div>Desenvolvido por <a href="https://nativadesenvolvimento.com.br" target="_blank" rel="noreferrer" class="underline">Nativa Desenvolvimento</a></div>
+      <div class="mb-2 mt-2"><a href="https://doacao.impd.org.br/politica-de-privacidade" target="_blank" rel="noreferrer" class="underline"><i>Política de privacidade</i></a></div>
+    </footer>
+  </main>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
